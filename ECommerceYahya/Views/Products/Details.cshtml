@@ -1,0 +1,31 @@
+@model ECommerceYahya.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<div class="row">
+    <div class="col-md-6">
+        <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://via.placeholder.com/600x400?text=Product" : Model.ImageUrl)" class="img-fluid rounded" alt="@Model.Name" />
+    </div>
+    <div class="col-md-6">
+        <h2>@Model.Name</h2>
+        <p class="text-muted">@Model.Category?.Name</p>
+        <p>@Model.Description</p>
+        <h4 class="text-success">@Model.Price.ToString("C")</h4>
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post" class="row g-2">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <div class="col-auto">
+                    <input type="number" name="quantity" value="1" min="1" class="form-control" />
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <p><a asp-area="Identity" asp-page="/Account/Login">Login</a> to purchase.</p>
+        }
+    </div>
+</div>

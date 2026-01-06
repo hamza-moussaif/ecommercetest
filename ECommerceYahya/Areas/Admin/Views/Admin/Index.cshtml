@@ -1,0 +1,172 @@
+@using System.Linq
+@model ECommerceYahya.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-header mb-4">
+    <h1 class="h2"><i class="bi bi-speedometer2"></i> Admin Dashboard</h1>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-white-50 mb-2">Total Orders</p>
+                        <h3 class="mb-0">@Model.TotalOrders</h3>
+                    </div>
+                    <i class="bi bi-cart-check" style="font-size: 2rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-white-50 mb-2">Total Revenue</p>
+                        <h3 class="mb-0">@Model.TotalRevenue.ToString("C")</h3>
+                    </div>
+                    <i class="bi bi-cash-coin" style="font-size: 2rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-white-50 mb-2">Total Products</p>
+                        <h3 class="mb-0">@Model.TotalProducts</h3>
+                    </div>
+                    <i class="bi bi-box" style="font-size: 2rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-white-50 mb-2">Total Users</p>
+                        <h3 class="mb-0">@Model.TotalUsers</h3>
+                    </div>
+                    <i class="bi bi-people" style="font-size: 2rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-exclamation-circle text-warning"></i> Pending Orders</h5>
+                <h2 class="text-warning">@Model.PendingOrders</h2>
+                <p class="text-muted mb-0">Awaiting payment</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-bottom">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Orders</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RecentOrders.Any())
+                            {
+                                @foreach (var order in Model.RecentOrders)
+                                {
+                                    <tr>
+                                        <td><strong>@order.Id</strong></td>
+                                        <td>@order.User?.Email</td>
+                                        <td>@order.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")</td>
+                                        <td>@order.Total.ToString("C")</td>
+                                        <td>
+                                            @if (order.Status == ECommerceYahya.Models.OrderStatus.Pending)
+                                            {
+                                                <span class="badge text-bg-warning">Pending</span>
+                                            }
+                                            else if (order.Status == ECommerceYahya.Models.OrderStatus.Paid)
+                                            {
+                                                <span class="badge text-bg-info">Paid</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge text-bg-success">Shipped</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-3">No recent orders</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-bottom">
+                <h5 class="mb-0"><i class="bi bi-sliders"></i> Management</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <a class="btn btn-outline-primary w-100" asp-controller="AdminProducts" asp-action="Index">
+                            <i class="bi bi-box-seam"></i> Manage Products
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a class="btn btn-outline-info w-100" asp-controller="AdminCategories" asp-action="Index">
+                            <i class="bi bi-tag"></i> Manage Categories
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a class="btn btn-outline-success w-100" asp-controller="AdminOrders" asp-action="Index">
+                            <i class="bi bi-cart"></i> View All Orders
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a class="btn btn-outline-warning w-100" asp-controller="AdminUsers" asp-action="Index">
+                            <i class="bi bi-person-check"></i> Manage Users
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
